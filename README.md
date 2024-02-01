@@ -26,7 +26,7 @@ do_it = 1; % first test with do_it = 0
 b = suite2ptifs2prairieview(suite2p_exper_dir,new_exper_dir,directory_mapping,channel_mapping,do_it)
 ```
 
-3. Copy the relevant `t0000X` files from the original stimulus computer records into your new directory. The `t0000x` directories should sit in the same directory as `t0000x-001` that has the 2-photon information.
+3. Copy the relevant `t0000X` files from the original stimulus computer records _into your new directory_. The `t0000x` directories should sit in the same directory as `t0000x-001` that has the 2-photon information. If necessary, edit the `reference.txt` files in the `t0000x` directories to indicate which fields of view should or should not be combined. Records with the same reference number are assumed to be attempts to image the same cells.
 
 4. Set up a stack in order to import the cells with ``twophotonbulkload``. Use "choose dir" and Navigate to the vhlab 2-photon directory to find your directory. Then, choose "New stack". You can call it something like "site1". Then, use "Add Slice" to add all of the directories to the stack and use the "Save" button.
 
