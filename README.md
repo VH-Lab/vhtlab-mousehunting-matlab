@@ -3,7 +3,7 @@ Analysis code for Diane's mouse hunting project (Turrigiano Lab/VH Lab collabora
 
 ## Major step 1: bring data from suite2p into the vhlab-TwoPhoton system
 
-1. Locate your suite2p directory and make a directory where you will store the vhlab data.  Example:
+1. Locate your suite2p directory and make a directory where you will store the vhlab data and create variable for these paths.  Example:
 ```[matlab]
 suite2p_exper_dir = '/Volumes/van-hooser-lab/Users/Diane/For_Steve/SCN1-722/'
 
@@ -44,4 +44,24 @@ lead_t_dir = 't00004';
 
 suite2p_importcells2stack(suite2p_Fall_file, lead_t_dir, tpstack_file)
 ```
+
+6. Now go over to the vhlab 2-photon editor and press the "Load" button. You should see your cells drawn. Keep the window open.
+
+## Major step 2: analyze the data and prepare it for import into NDI
+
+1. In the vhlab 2-photon editor, go to the first directory (usually t00001) and press the Analyze Stim button below. It will chug for a few minutes before popping up the responses. Continue down the list, going to each directory in turn. When you are done, you can close the vhlab 2-photon windows.
+
+2. Make a new file `subject.txt` in your vhlab directory. Name it with your subject, such as `Ai4-22@turrigianolab.org`
+
+3. Now run the exporter to NDI:
+```[matlab]
+tpstack_file = '/Volumes/van-hooser-lab/Users/Diane/For_Diane/2722-05-05/analysis/scratch/stack1.stack';
+S = ndi.setup.vhlab('2722','/Users/vanhoosr/Desktop/2722-05-05');
+S = ndi.session.dir('/Volumes/van-hooser-lab/Users/Diane/For_Diane/2722-05-05');
+b = stack2ndi(tpstack_file,S);
+```
+4. If all went well, great. If not, you may need to re-run the whole export again. To do this, first delete the directory `.ndi` from your vhlab directory. You can do this with `!rm -rf /Users/vhlab/Desktop/Diane/Finals/2xxxx-xx-xx/.ndi` . Be careful with that, though, because it deletes everything in the directory specified and all directories inside that directory.
+
+
+
 
