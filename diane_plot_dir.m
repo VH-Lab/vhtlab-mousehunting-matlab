@@ -41,7 +41,7 @@ for i=1:2,
 end;
 p=kruskal_wallis_test(best_DIR_vector_direction_circular_variance{:})
 box off;
-ylabel({'Low-pass index'})
+ylabel({'1-DirCircVar (best SF)'})
 xlabel(['Control  /  Hunting']);
 title(['Comparison: p < ' num2str(p)])
 
@@ -56,6 +56,6 @@ end;
 p=kruskal_wallis_test(best_DIR_empirical_max_response_value{:})
 title(['Comparison: p < ' num2str(p)])
 box off;
-ylabel({'Best SF Response (dF/F)'})
+ylabel({'Best DIR Response (dF/F)'})
 xlabel(['Control  /  Hunting']);
 

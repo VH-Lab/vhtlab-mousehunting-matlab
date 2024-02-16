@@ -20,7 +20,7 @@ subplot(2,2,1);
 
 for i=1:2,
     plot(i+0.3*(rand(size(best_sf_ultimate_Pref{i}))-0.5),  best_sf_ultimate_Pref{i}, [colors{i} 'o']);
-    mn = mean(best_sf_ultimate_Pref{i});
+    mn = median(best_sf_ultimate_Pref{i});
     hold on;
     plot([i-0.2 i+0.2],[mn mn],'k-','linewidth',2);
 end;
