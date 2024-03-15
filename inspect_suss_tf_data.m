@@ -17,6 +17,8 @@ docs = big_tf_table.best_tf_tuning_curve_doc(I);
 dd = ndi.database.fun.docs_from_ids(S,docs);
 
 mean(big_tf_table.best_tf_empirical_max_response_value(I))
+median(big_tf_table.best_tf_ultimate_Pref(I))
+
 
 f=figure;
 for i=1:numel(dd),
