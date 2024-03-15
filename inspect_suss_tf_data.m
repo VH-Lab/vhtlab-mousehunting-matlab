@@ -16,6 +16,8 @@ c_t = ndi.calc.vis.temporal_frequency_tuning(S);
 docs = big_tf_table.best_tf_tuning_curve_doc(I);
 dd = ndi.database.fun.docs_from_ids(S,docs);
 
+mean(big_tf_table.best_tf_empirical_max_response_value(I))
+
 f=figure;
 for i=1:numel(dd),
     supersubplot(f,4,4,i);
