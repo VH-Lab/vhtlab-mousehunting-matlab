@@ -19,9 +19,9 @@ for u=1:numel(unique_subjects),
     end;
     
     for i=1:2,
-        best_DIR_vector_circular_variance{i}(end+1) = median(big_dir_table.best_DIR_vector_circular_variance(indexes{i}));
-        best_DIR_vector_direction_circular_variance{i}(end+1) = median(big_dir_table.best_DIR_vector_direction_circular_variance(indexes{i}));
-        best_DIR_empirical_max_response_value{i}(end+1) = median(big_dir_table.best_DIR_empirical_max_response_value(indexes{i}));
+        best_DIR_vector_circular_variance{i}(end+1) = nanmedian(big_dir_table.best_DIR_vector_circular_variance(indexes{i}));
+        best_DIR_vector_direction_circular_variance{i}(end+1) = nanmedian(big_dir_table.best_DIR_vector_direction_circular_variance(indexes{i}));
+        best_DIR_empirical_max_response_value{i}(end+1) = nanmedian(big_dir_table.best_DIR_empirical_max_response_value(indexes{i}));
     end;
 
 end;
@@ -46,6 +46,7 @@ violinplot(dbl_data(:),condition_names(:),'ViolinColor',[0 0 0; 1 0 0],'ShowData
 % end;
 
 p=kruskal_wallis_test(best_DIR_vector_circular_variance{:})
+[h,p] = ttest2(best_DIR_vector_circular_variance{:})
 box off;
 ylabel({'1 - CircVar (best SF)'})
 title(['Comparison: p < ' num2str(p)])
@@ -67,6 +68,7 @@ violinplot(dbl_data(:),condition_names(:),'ViolinColor',[0 0 0; 1 0 0],'ShowData
 %     plot([i-0.2 i+0.2],[mn mn],'k-','linewidth',2);
 % end;
 p=kruskal_wallis_test(best_DIR_vector_direction_circular_variance{:})
+[h,p]=ttest2(best_DIR_vector_direction_circular_variance{:})
 box off;
 ylabel({'1-DirCircVar (best SF)'})
 title(['Comparison: p < ' num2str(p)])
@@ -87,6 +89,7 @@ violinplot(dbl_data(:),condition_names(:),'ViolinColor',[0 0 0; 1 0 0],'ShowData
 %     plot([i-0.2 i+0.2],[mn mn],'k-','linewidth',2);
 % end;
 p=kruskal_wallis_test(best_DIR_empirical_max_response_value{:})
+[h,p]=ttest2(best_DIR_empirical_max_response_value{:})
 title(['Comparison: p < ' num2str(p)])
 box off;
 ylabel({'Best DIR Response (dF/F)'})

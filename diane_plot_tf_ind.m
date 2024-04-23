@@ -20,9 +20,9 @@ for u=1:numel(unique_subjects),
     end;
 
     for i=1:2,
-        best_tf_ultimate_Pref{i}(end+1) = median(big_tf_table.best_tf_ultimate_Pref(indexes{i}));
-        best_tf_empirical_low_pass_index{i}(end+1) = median(big_tf_table.best_tf_empirical_low_pass_index(indexes{i}));
-        best_tf_empirical_max_response_value{i}(end+1) = median(big_tf_table.best_tf_empirical_max_response_value(indexes{i}));
+        best_tf_ultimate_Pref{i}(end+1) = nanmedian(big_tf_table.best_tf_ultimate_Pref(indexes{i}));
+        best_tf_empirical_low_pass_index{i}(end+1) = nanmedian(big_tf_table.best_tf_empirical_low_pass_index(indexes{i}));
+        best_tf_empirical_max_response_value{i}(end+1) = nanmedian(big_tf_table.best_tf_empirical_max_response_value(indexes{i}));
     end;
 
 end;
@@ -46,6 +46,7 @@ violinplot(dbl_data(:),condition_names(:),'ViolinColor',[0 0 0; 1 0 0],'ShowData
 % end;
 set(gca,'yscale','log');
 p=kruskal_wallis_test(best_tf_ultimate_Pref{:})
+[h,p] = ttest2(log(best_tf_ultimate_Pref{1}),log(best_tf_ultimate_Pref{2}))
 box off;
 ylabel({'Temporal Frequency Preference' '(best DIR)'})
 title(['Comparison: p < ' num2str(p)])
@@ -65,6 +66,7 @@ violinplot(dbl_data(:),condition_names(:),'ViolinColor',[0 0 0; 1 0 0],'ShowData
 %     plot([i-0.2 i+0.2],[mn mn],'k-','linewidth',2);
 % end;
 p=kruskal_wallis_test(best_tf_empirical_low_pass_index{:})
+[h,p]=ttest2(best_tf_empirical_low_pass_index{:})
 box off;
 ylabel({'Low-pass index'})
 title(['Comparison: p < ' num2str(p)])
@@ -85,6 +87,7 @@ violinplot(dbl_data(:),condition_names(:),'ViolinColor',[0 0 0; 1 0 0],'ShowData
 %     plot([i-0.2 i+0.2],[mn mn],'k-','linewidth',2);
 % end;
 p=kruskal_wallis_test(best_tf_empirical_max_response_value{:})
+[h,p]=ttest2(best_tf_empirical_max_response_value{:})
 title(['Comparison: p < ' num2str(p)])
 box off;
 ylabel({'Best TF Response (dF/F)'})
