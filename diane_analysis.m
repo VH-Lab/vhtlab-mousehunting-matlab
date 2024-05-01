@@ -10,7 +10,7 @@ S = [];
 
 for i=1:numel(diane_dirnames),
 	i,
-	%S{i} = ndi.session.dir([prefix diane_dirnames{i}]);
+	S{i} = ndi.session.dir([prefix diane_dirnames{i}]);
     if ~strcmp('2156-05-05',diane_dirnames{i}),
     	bigtable_dir{i} = ndi.viz.bigtable.tuning_curve_dir(S{i},element_name{i},1,conditions{i},'Direction','roi');
     	bigtable_sf{i} = ndi.viz.bigtable.tuning_curve_sf(S{i},element_name{i},1,conditions{i},'Spatial Frequency (best DIR','roi');
