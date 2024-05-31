@@ -16,6 +16,9 @@ end;
 for i=1:numel(diane_dirnames),
 	i,
 	ODTable_ind{i} = diane_od(S{i});
+    if isempty(ODTable_ind{i}),
+        ODTable_ind{i} = [];
+    end;
 end;
 
 for i=1:numel(diane_dirnames),
@@ -41,4 +44,17 @@ ContrastTable = cat(1,ContrastTable_ind{:});
 
 ContrastTable = outerjoin(subcond,ContrastTable,'leftkey','Subject','rightkey','subject_name');
 
+ContrastTable = renamevars(ContrastTable,'Condition','condition_name');
+ODTable = renamevars(ODTable,'Condition','condition_name');
+
+
+bt = outerjoin(bt,ContrastTable,'key',leftkey,'mergekeys',true);
+
+bt = outerjoin(bt,ODTable,'key',leftkey,'mergekeys',true);
+
+LBv = rectify(bt.LEBempirical_max_response_value);
+RBv = rectify(bt.REBempirical_max_response_value);
+ODi = (RBv-LBv)./(LBv+RBv);
+ODi(find(isinf(ODi))) = NaN;
+bt = [bt table(LBv,RBv,ODi)];
 

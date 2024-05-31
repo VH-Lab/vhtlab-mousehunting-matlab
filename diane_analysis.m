@@ -22,14 +22,9 @@ bigtable_tf2 = cat(1,bigtable_tf{:});
 bigtable_sf2 = cat(1,bigtable_sf{:});
 bigtable_dir2 = cat(1,bigtable_dir{:});
 
-I = setdiff(1:size(bigtable_tf2,1),find(strcmp(bigtable_tf2.subject_name,'SCN1-729@turrigianolab.org')));
-bigtable_tf2 = bigtable_tf2(I,:);
-
-I = setdiff(1:size(bigtable_sf2,1),find(strcmp(bigtable_sf2.subject_name,'SCN1-729@turrigianolab.org')));
-bigtable_sf2 = bigtable_sf2(I,:);
-
-I = setdiff(1:size(bigtable_dir2,1),find(strcmp(bigtable_dir2.subject_name,'SCN1-729@turrigianolab.org')));
-bigtable_dir2 = bigtable_dir2(I,:);
+leftkey = {'condition_name','element_full_name','element_name','element_reference','element_class',['element_type'],'element_doc_id','element_session_id','subject_name'};
+bt = outerjoin(bigtable_dir2,bigtable_sf2,'key',leftkey,'mergekeys',true);
+bt = outerjoin(bt,bigtable_tf2,'key',leftkey,'mergekeys',true);
 
 diane_plot_dir_ind(bigtable_dir2);
 set(gcf,'tag','OriDir_Individual');
