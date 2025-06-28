@@ -1,5 +1,10 @@
 function [lme,lme_] = diane_better_stats(bigtable)
 
+ % remember to use
+%I = find( (bt.Subject~="Ai14-255@turrigianolab.org") & (bt.Subject~="Ai14-263@turrigianolab.org"));
+%bt = bt(I,:);
+
+
 colors = [0 0 0 ; 1 0 0 ]; 
 group_line_color = [ 1 1 0];
 
