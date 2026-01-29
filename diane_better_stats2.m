@@ -1,5 +1,15 @@
-function [lme,lme_] = diane_better_stats2(bigtable, options)
-% DIANE_BETTER_STATS2 This function is for performing the xpro-treated animals and their controls.
+function [lmetf,lmetf_] = diane_better_stats2(bigtable, options)
+% DIANE_BETTER_STATS2 - Perform statistical analysis on xpro-treated animals and their controls
+%
+% [LME, LME_] = DIANE_BETTER_STATS2(BIGTABLE, OPTIONS)
+%
+% Inputs:
+%   BIGTABLE - Table containing the data
+%   OPTIONS - Name-value pair arguments:
+%       'minimumCellsPerSubject' - Minimum number of cells required for a subject to be included (default: 20)
+%
+% This function filters out subjects with fewer cells than 'minimumCellsPerSubject' 
+% and prints the names of excluded subjects to the standard output.
 
     arguments
         bigtable
@@ -16,7 +26,7 @@ I = find( (bigtable.Subject~="Ai14-255@turrigianolab.org") & ...
    (bigtable.Subject~="Ai14-273@turrigianolab.org") & ...
    (bigtable.Subject~="Ai14-280@turrigianolab.org"));
 
-bt = bt(I,:);
+bigtable = bigtable(I,:);
 
 colors = [0 0 0 ; 1 0 0 ]; 
 group_line_color = [ 1 1 0];
@@ -35,6 +45,10 @@ Y_labels = {'TF low pass index','TF Pref (Hz)','TF Bandwidth (rank)','TF high pa
 [unq_subs,~,subs_idx] = unique(bigtable_tf.Subject);
 counts = accumarray(subs_idx,1);
 bad_subs = unq_subs(counts < options.minimumCellsPerSubject);
+if ~isempty(bad_subs)
+    fprintf('Excluded due to too few cells (< %d): %s\n', options.minimumCellsPerSubject, ...
+    strjoin(cellstr(bad_subs), ', '));
+end
 bigtable_tf = bigtable_tf(~ismember(bigtable_tf.Subject, bad_subs),:);
 
 log_type = [ 0 1 0 0 0];
@@ -51,3 +65,4 @@ for i=1:numel(new_figs),
     set(new_figs(i),'tag',['TF_' int2str(i)]);
 end;
 figlist_exist = get(0,'children');
+
