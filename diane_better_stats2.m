@@ -7,8 +7,10 @@ function [lme,lme_] = diane_better_stats(bigtable, options)
     end
 
  % remember to use
-%I = find( (bt.Subject~="Ai14-255@turrigianolab.org") & (bt.Subject~="Ai14-263@turrigianolab.org"));
-%bt = bt(I,:);
+%I = find( (bt.Subject~="Ai14-255@turrigianolab.org") & (bt.Subject~="Ai14-263@turrigianolab.org") & ...
+%  (bt.Subject~="Ai14-262@turrigianolab.org") & (bt.Subject~="Ai14-273@turrigianolab.org") & ...
+%  (bt.Subject~="Ai14-280@turrigianolab.org"));
+%  bt = bt(I,:);
 
 
 colors = [0 0 0 ; 1 0 0 ]; 
