@@ -1,4 +1,10 @@
-function [lme,lme_] = diane_better_stats(bigtable)
+function [lme,lme_] = diane_better_stats(bigtable, options)
+% DIANE_BETTER_STATS This function is for performing the xpro-treated animals and their controls.
+
+    arguments
+        bigtable
+        options.minimumCellsPerSubject (1,1) {mustBeNumeric} = 20
+    end
 
  % remember to use
 %I = find( (bt.Subject~="Ai14-255@turrigianolab.org") & (bt.Subject~="Ai14-263@turrigianolab.org"));
@@ -19,6 +25,11 @@ bigtable_tf = bigtable(I,:);
 Y_values = {'best_tf_empirical_low_pass_index','best_tf_ultimate_Pref','best_tf_fitless_bandwidth','best_tf_empirical_high_pass_index','best_tf_empirical_max_response_value'};
 Y_labels = {'TF low pass index','TF Pref (Hz)','TF Bandwidth (rank)','TF high pass index','TF Max Response (dF/F)'};
 
+[unq_subs,~,subs_idx] = unique(bigtable_tf.Subject);
+counts = accumarray(subs_idx,1);
+bad_subs = unq_subs(counts < options.minimumCellsPerSubject);
+bigtable_tf = bigtable_tf(~ismember(bigtable_tf.Subject, bad_subs),:);
+
 log_type = [ 0 1 0 0 0];
 plot_type = [1 1 2 1 1];
 stat_type = [ 1 1 2 1 1];
@@ -33,6 +44,3 @@ for i=1:numel(new_figs),
     set(new_figs(i),'tag',['TF_' int2str(i)]);
 end;
 figlist_exist = get(0,'children');
-
-
-
