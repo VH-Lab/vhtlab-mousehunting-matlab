@@ -37,4 +37,11 @@ function stats = generateOPhysFigures(primaryTable, XProTable, options)
     stats.powerAnalysisLPI.primary = p;
     stats.powerAnalysisLPI.XPro = x;
 
+    if options.verbose
+        disp('Performing XPro TF Analysis');
+    end
+    [lmetf, lmetf_] = bissenEtAl2026.plotXProTFAnalysis(XProTable);
+    stats.XproTF.lme = lmetf;
+    stats.XproTF.lme_ = lmetf_;
+
 end
