@@ -1,12 +1,15 @@
-function generateOPhysFigures(primaryTable, XProTable, options)
+function stats = generateOPhysFigures(primaryTable, XProTable, options)
 % GENERATEOPHYSFIGURES - Generate optical physiology figures
 %
-% bissenEtAl2026.generateOPhysFigures(primaryTable, XProTable, 'verbose', true)
+% stats = bissenEtAl2026.generateOPhysFigures(primaryTable, XProTable, 'verbose', true)
 %
 % optional arguments:
 %   primaryTable - Table with primary data. If empty, loaded from loadTables(1).
 %   XProTable - Table with XPro data. If empty, loaded from loadTables(1).
 %   'verbose' - (Name-Value) Logical, default true. If true, prints progress.
+%
+% Returns:
+%   stats - Structure containing statistics from the analysis functions.
 
     arguments
         primaryTable table = table.empty
@@ -24,10 +27,14 @@ function generateOPhysFigures(primaryTable, XProTable, options)
         end
     end
 
+    stats = struct();
+
     if options.verbose
         disp('Performing LPI power analysis');
     end
 
-    bissenEtAl2026.powerAnalysisLPI(primaryTable, XProTable);
+    [p, x] = bissenEtAl2026.powerAnalysisLPI(primaryTable, XProTable);
+    stats.powerAnalysisLPI.primary = p;
+    stats.powerAnalysisLPI.XPro = x;
 
 end
