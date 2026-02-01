@@ -38,6 +38,7 @@ function [statsExperiencePrimary, statsExperienceXPro] = powerAnalysisLPI(primar
         'Simulations', 1000);
 
     figure;
+    set(gcf, 'Tag', 'PowerAnalysis_LPI');
     plot(statsExperiencePrimary.effectSize, statsExperiencePrimary.power, 'ko-');
     box off;
     xlabel('Effect size');
