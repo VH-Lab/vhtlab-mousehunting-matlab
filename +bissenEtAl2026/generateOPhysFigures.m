@@ -43,6 +43,7 @@ function stats = generateOPhysFigures(primaryTable, XProTable, options)
     [lmetf, lmetf_] = bissenEtAl2026.plotXProTFAnalysis(XProTable);
     stats.XproTF.lme = lmetf;
     stats.XproTF.lme_ = lmetf_;
+    stats.XproTF.effectSizes = computeEffectSizes(lmetf);
 
     if options.verbose
         disp('Performing Vision Analysis');
@@ -50,5 +51,21 @@ function stats = generateOPhysFigures(primaryTable, XProTable, options)
     [lme, lme_] = bissenEtAl2026.plotVisionAnalysis(primaryTable);
     stats.VisionAnalysis.lme = lme;
     stats.VisionAnalysis.lme_ = lme_;
+    stats.VisionAnalysis.effectSizes = computeEffectSizes(lme);
 
+end
+
+function effectSizes = computeEffectSizes(lme_input)
+    if iscell(lme_input)
+        effectSizes = cell(size(lme_input));
+        for i = 1:numel(lme_input)
+            effectSizes{i} = computeEffectSizes(lme_input{i});
+        end
+    else
+        if ~isempty(lme_input)
+            effectSizes = vlt.stats.get_lme_effect_sizes(lme_input);
+        else
+            effectSizes = [];
+        end
+    end
 end
