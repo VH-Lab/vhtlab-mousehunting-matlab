@@ -44,6 +44,7 @@ function stats = generateOPhysFigures(primaryTable, XProTable, options)
     stats.XproTF.lme = lmetf;
     stats.XproTF.lme_ = lmetf_;
     stats.XproTF.effectSizes = computeEffectSizes(lmetf);
+    stats.XproTF.effectSizes_ = computeEffectSizes(lmetf_);
 
     if options.verbose
         disp('Performing Vision Analysis');
@@ -52,6 +53,7 @@ function stats = generateOPhysFigures(primaryTable, XProTable, options)
     stats.VisionAnalysis.lme = lme;
     stats.VisionAnalysis.lme_ = lme_;
     stats.VisionAnalysis.effectSizes = computeEffectSizes(lme);
+    stats.VisionAnalysis.effectSizes_ = computeEffectSizes(lme_);
 
 end
 
