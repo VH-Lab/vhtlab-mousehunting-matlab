@@ -44,4 +44,11 @@ function stats = generateOPhysFigures(primaryTable, XProTable, options)
     stats.XproTF.lme = lmetf;
     stats.XproTF.lme_ = lmetf_;
 
+    if options.verbose
+        disp('Performing Vision Analysis');
+    end
+    [lme, lme_] = bissenEtAl2026.plotVisionAnalysis(primaryTable);
+    stats.VisionAnalysis.lme = lme;
+    stats.VisionAnalysis.lme_ = lme_;
+
 end
