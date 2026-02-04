@@ -120,13 +120,6 @@ The `computeEffectSizes` helper function recursively handles cell arrays of LME 
 You can access the computed effect sizes from the returned `stats` structure. For example, to inspect the effect sizes for the first model in the `VisionAnalysis` results:
 
 ```matlab
->> stats.VisionAnalysis.effectSizes{1}{1}.StdBeta
-
-ans =
-
-         0
-   -0.2565
-
 >> stats.VisionAnalysis.effectSizes{1}{1}.TermNames
 
 ans =
@@ -136,11 +129,19 @@ ans =
     {'(Intercept)'           }
     {'condition_name_hunting'}
 
->> stats.VisionAnalysis.effectSizes{1}{1}.CohensD
+>> stats.VisionAnalysis.effectSizes{1}{1}.StdBeta
 
 ans =
 
          0
+   -0.2565
+
+
+>> stats.VisionAnalysis.effectSizes{1}{1}.CohensD
+
+ans =
+
+    2.7452
    -0.5303
 ```
 
