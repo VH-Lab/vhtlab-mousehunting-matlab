@@ -5,7 +5,7 @@ function O = spineDREADGroupMeans()
 %
 % This function loads the table at bissenEtAl2026.data.Big_data_spine_size_V1_DREADD_quintiles.xlsx
 % and calculates the mean of the dependent variable 'Size' across groups defined by
-% 'Condition', 'Treatment', and 'quintiles'.
+% 'Condition', 'Treatment', 'NeuronID', and 'quintiles'.
 %
 % Outputs:
 %  O - A table with columns for each of the factor names and a column called 'Mean_Size'.
@@ -17,5 +17,5 @@ filename = fullfile(mypath, '+data', 'Big_data_spine_size_V1_DREADD_quintiles.xl
 
 T = readtable(filename);
 
-O = vlt.stats.groupMeans(T, 'Size', {'Condition', 'Treatment', 'quintiles'});
+O = vlt.stats.groupMeans(T, 'Size', {'Condition', 'Treatment', 'NeuronID', 'quintiles'});
 end
