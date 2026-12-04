@@ -13,6 +13,8 @@ function stats = bigDataAnalysis()
 %     function can be run from any folder;
 %   - each analysis stores its results in its own field of STATS (the script
 %     wrote two of them to the same field, so the second replaced the first);
+%   - the y-axis label of the L2/3 XPro size plot reads ' Size (\mum)' (the
+%     script labelled it 'Spine density per 10um');
 %   - the final probability-of-superiority example, which used a variable from
 %     the workspace, is left as a comment at the end of this file.
 %
@@ -144,7 +146,7 @@ spine_density_tbl.AnimalID = string(spine_density_tbl.AnimalID);
 categories_name = 'Condition';
 
 Y_name_array = { 'Size' };
-Y_label_array = {['Spine density per 10um'] };
+Y_label_array = { ' Size (\mum)' };
 Y_op = [];
 
  %index = find(spine_density_tbl.Quintile==5);
